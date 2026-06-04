@@ -1,12 +1,11 @@
 package com.junnu.app.dto;
 
-
 import com.junnu.app.notification.NotificationChannel;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public class NotificationRequest{
+public class NotificationRequest {
 
     @NotBlank(message = "Target cannot be empty")
     private String target;
@@ -18,6 +17,16 @@ public class NotificationRequest{
     private String subject;
     @NotNull(message = "Message cannot be empty")
     private String message;
+
+    private Long createdAt;
+
+    public Long getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Long x) {
+        createdAt = x;
+    }
 
     public String getSubject() {
         return subject;
@@ -50,8 +59,9 @@ public class NotificationRequest{
     public void setChannel(NotificationChannel channel) {
         this.channel = channel;
     }
+
     @Override
-    public String toString(){
-        return String.format("[%s , %s , %s , %s]",target,channel.name(),message,subject);
+    public String toString() {
+        return String.format("[%s , %s , %s , %s]", target, channel.name(), message, subject);
     }
 }
