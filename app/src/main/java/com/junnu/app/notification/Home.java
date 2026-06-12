@@ -9,8 +9,8 @@ public class Home {
     @Autowired
     NotificationAnalytics analytics;
     @GetMapping("/metrics")
-    public NotificationAnalytics getMetrics() {
-        return analytics;
+    public String getMetrics() {
+        return analytics.toString();
     }
 
 }

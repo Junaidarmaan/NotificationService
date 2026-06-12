@@ -5,17 +5,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.junnu.app.dto.NotificationRequest;
-import com.junnu.app.notification.NotificationInterface;
-import com.junnu.app.notification.NotificationServiceFactory;
+import com.junnu.app.service.NotificationService;
 
 @Service
 public class Consumer {
     @Autowired
-    NotificationServiceFactory factory;
-    @RabbitListener(queues = "NotificationQueue")
+    NotificationService service;
+    @RabbitListener(
+        queues = "NotificationQueue",
+        concurrency = "10"
+    
+    )
     public void consume(NotificationRequest message) {
         System.out.println("Consumed message: " + message);
-        NotificationInterface service = factory.getNotificationService(message.getChannel());
-        service.sendNotification(message);
+        service.handleRequest(message);
     }
 }

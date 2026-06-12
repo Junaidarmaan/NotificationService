@@ -24,7 +24,7 @@ public class NotificationService {
     private String mode;
 
     public void handleRequest(NotificationRequest request) {
-
+        // System.out.println("mode selected is " + mode);
         if ("simulate".equalsIgnoreCase(mode)) {
 
             try {
@@ -35,7 +35,7 @@ public class NotificationService {
                 Thread.currentThread().interrupt();
             }
 
-            Long latency = request.getCreatedAt()-System.currentTimeMillis();
+            Long latency = System.currentTimeMillis()- request.getCreatedAt();
             analytics.recordNotification(latency);
             return;
         }
